@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Biology Quest! 🎮</title>
+    <!-- Fonts inspiradas no estilo gamer e moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        roblox: ['Bungee', 'cursive'],
+                    },
+                    colors: {
+                        roblox: {
+                            dark: '#111315',
+                            gray: '#1E2022',
+                            lightGray: '#2E3135',
+                            red: '#FF2A54',
+                            blue: '#00B0FF',
+                            green: '#00E676',
+                            gold: '#FFD700'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1E2022; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #4F5459; border-radius: 10px; }
+        .roblox-border { border-radius: 12px; }
+    </style>
+</head>
+<body class="bg-roblox-dark min-h-screen font-sans text-slate-200 flex flex-col justify-between selection:bg-roblox-red selection:text-white">
+
+    <!-- Header -->
+    <header class="w-full max-w-3xl mx-auto px-4 pt-4 flex justify-between items-center z-10">
+        <div class="flex items-center gap-2.5">
+            <span class="bg-roblox-red text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-lg font-roblox text-lg transform rotate-[-5deg]">G</span>
+            <div>
+                <h1 class="font-roblox text-base md:text-lg tracking-wider text-white">GAMER <span class="text-roblox-blue">BIOLOGY</span></h1>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Desafio Científico Escolar</p>
+            </div>
+        </div>
+        <div id="header-badge" class="hidden bg-roblox-gray px-3 py-1.5 rounded-2xl border border-roblox-lightGray shadow flex items-center gap-2">
+            <!-- Imagem ou Emoji do Avatar selecionado -->
+            <div id="player-avatar-wrapper" class="w-7 h-7 rounded-lg overflow-hidden bg-roblox-dark flex items-center justify-center border border-slate-600">
+                <span id="player-avatar-icon" class="text-lg">🟩</span>
+            </div>
+            <span id="player-name-display" class="font-bold text-xs text-white uppercase tracking-wider">Player</span>
+        </div>
+    </header>
+
+    <!-- Main Card -->
+    <main class="flex-grow flex items-center justify-center p-4 w-full">
+        <div class="w-full max-w-3xl bg-roblox-gray rounded-[24px] shadow-2xl border border-roblox-lightGray p-5 md:p-7 relative overflow-hidden">
+            
+            <!-- TELA 1: Seleção de Skin / Login -->
+            <div id="screen-welcome" class="space-y-6 text-center py-2">
+                <div class="space-y-1">
+                    <span class="inline-block bg-roblox-red/20 text-roblox-red border border-roblox-red/30 font-roblox text-xs px-4 py-1 rounded-full tracking-wider animate-pulse">
+                        NOVO DESAFIO DE BIOLOGIA 🧬
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-roblox text-white tracking-wide pt-2">ESCOLHA SUA SKIN DO JOGO!</h2>
+                    <p class="text-slate-400 text-xs md:text-sm max-w-md mx-auto">
+                        Vença as 40 perguntas sobre Método Científico, Evolução, Vitaminas e Células para conquistar o troféu máximo!
+                    </p>
+                </div>
+
+                <!-- Escolha de Personagens com as imagens enviadas -->
+                <div class="space-y-3">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Selecione seu Avatar:</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 max-w-2xl mx-auto">
+                        <!-- Steve -->
+                        <button type="button" onclick="selectAvatar('download-_2_.png', 'Steve (Minecraft)', '🧑‍🚀')" class="avatar-btn p-2.5 bg-roblox-lightGray border-2 border-transparent rounded-2xl hover:bg-slate-700/50 transition-all text-center focus:outline-none focus:border-roblox-blue">
+                            <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-roblox-dark flex items-center justify-center mb-1 border border-slate-700">
+                                <img src="download-_2_.png" alt="Steve" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="hidden text-3xl">🧑‍🚀</span>
+                            </div>
+                            <span class="block text-[10px] font-bold text-white uppercase tracking-wider">Steve</span>
+                        </button>
+
+                        <!-- Creeper -->
+                        <button type="button" onclick="selectAvatar('images.png', 'Creeper', '🟩')" class="avatar-btn p-2.5 bg-roblox-lightGray border-2 border-transparent rounded-2xl hover:bg-slate-700/50 transition-all text-center focus:outline-none focus:border-roblox-blue">
+                            <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-roblox-dark flex items-center justify-center mb-1 border border-slate-700">
+                                <img src="images.png" alt="Creeper" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="hidden text-3xl">🟩</span>
+                            </div>
+                            <span class="block text-[10px] font-bold text-white uppercase tracking-wider">Creeper</span>
+                        </button>
+
+                        <!-- Guarda Rosa -->
+                        <button type="button" onclick="selectAvatar('download.png', 'Guarda Pink', '🔺')" class="avatar-btn p-2.5 bg-roblox-lightGray border-2 border-transparent rounded-2xl hover:bg-slate-700/50 transition-all text-center focus:outline-none focus:border-roblox-blue">
+                            <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-roblox-dark flex items-center justify-center mb-1 border border-slate-700">
+                                <img src="download.png" alt="Guarda" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="hidden text-3xl">🔺</span>
+                            </div>
+                            <span class="block text-[10px] font-bold text-white uppercase tracking-wider">Guarda</span>
+                        </button>
+
+                        <!-- Jogador 456 -->
+                        <button type="button" onclick="selectAvatar('download-_1_.png', 'Jogador 456', '🟢')" class="avatar-btn p-2.5 bg-roblox-lightGray border-2 border-transparent rounded-2xl hover:bg-slate-700/50 transition-all text-center focus:outline-none focus:border-roblox-blue">
+                            <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-roblox-dark flex items-center justify-center mb-1 border border-slate-700">
+                                <img src="download-_1_.png" alt="Gi-hun" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="hidden text-3xl">🟢</span>
+                            </div>
+                            <span class="block text-[10px] font-bold text-white uppercase tracking-wider">Gi-Hun</span>
+                        </button>
+
+                        <!-- Lobo -->
+                        <button type="button" onclick="selectAvatar('download-_3_.png', 'Lobo (Minecraft)', '🐺')" class="avatar-btn p-2.5 bg-roblox-lightGray border-2 border-transparent rounded-2xl hover:bg-slate-700/50 transition-all text-center focus:outline-none focus:border-roblox-blue">
+                            <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-roblox-dark flex items-center justify-center mb-1 border border-slate-700">
+                                <img src="download-_3_.png" alt="Lobo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="hidden text-3xl">🐺</span>
+                            </div>
+                            <span class="block text-[10px] font-bold text-white uppercase tracking-wider">Lobo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2 max-w-xs mx-auto">
+                    <label for="player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400">Nickname do Jogador:</label>
+                    <input type="text" id="player-name" placeholder="Digite seu nome..." 
+                           class="w-full px-4 py-3 bg-roblox-lightGray border border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-roblox-blue text-white font-semibold text-center uppercase tracking-wider placeholder-slate-500">
+                </div>
+
+                <button onclick="startQuiz()" class="w-full max-w-xs bg-roblox-green hover:bg-emerald-600 text-white font-roblox py-3.5 rounded-xl shadow-lg shadow-emerald-900/30 transition-all transform active:scale-95 text-base tracking-wider">
+                    JOGAR AGORA <i class="fa-solid fa-gamepad ml-1"></i>
+                </button>
+            </div>
+
+            <!-- TELA 2: Gameplay -->
+            <div id="screen-quiz" class="hidden space-y-4">
+                <div class="flex justify-between items-center text-xs font-bold">
+                    <span id="quiz-round-tag" class="bg-roblox-blue text-white px-3 py-1 rounded-md uppercase tracking-wider font-roblox text-[10px]">MUNDO 1</span>
+                    <span id="quiz-progress-text" class="text-slate-400 uppercase tracking-widest text-[10px]">QUESTÃO 1 DE 40</span>
+                </div>
+                <div class="w-full h-3 bg-roblox-dark rounded-full overflow-hidden p-[2px] border border-roblox-lightGray">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-roblox-blue to-cyan-400 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+                </div>
+
+                <div id="passage-container" class="bg-roblox-dark/80 border border-slate-700 rounded-xl p-3.5 space-y-1.5 max-h-40 overflow-y-auto custom-scrollbar">
+                    <div class="flex items-center gap-2 text-roblox-blue">
+                        <i class="fa-solid fa-file-invoice text-xs"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest">Trecho do Livro Didático</span>
+                    </div>
+                    <p id="passage-text" class="text-xs md:text-sm leading-relaxed text-slate-300 italic font-medium"></p>
+                </div>
+
+                <div class="space-y-3.5">
+                    <h3 id="question-text" class="text-sm md:text-base font-bold text-white leading-snug"></h3>
+                    
+                    <div id="options-container" class="space-y-2">
+                    </div>
+                </div>
+
+                <div id="explanation-container" class="hidden bg-roblox-dark border border-slate-700 rounded-xl p-4 space-y-3 animate-fade-in">
+                    <div class="flex items-center gap-2.5">
+                        <span id="feedback-icon" class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-white"></span>
+                        <h4 id="feedback-title" class="font-roblox text-sm tracking-wide"></h4>
+                    </div>
+                    <p id="explanation-text" class="text-xs md:text-sm leading-relaxed text-slate-400"></p>
+                    <button onclick="nextQuestion()" class="w-full bg-roblox-lightGray hover:bg-slate-700 border border-slate-600 text-white font-roblox py-3 rounded-xl transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                        <span>Avançar Missão</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TELA 3: Leaderboard / Resultados -->
+            <div id="screen-result" class="hidden text-center space-y-6 py-2">
+                <div class="space-y-1">
+                    <h2 class="text-2xl font-roblox text-white tracking-wide">FIM DE JOGO! 🏁</h2>
+                    <p class="text-slate-400 text-xs uppercase tracking-widest">Seu placar na arena de biologia</p>
+                </div>
+
+                <div class="bg-roblox-dark p-4 rounded-2xl border border-roblox-lightGray max-w-sm mx-auto space-y-2">
+                    <!-- Avatar vencedor -->
+                    <div id="winner-avatar-container" class="w-20 h-20 mx-auto rounded-2xl overflow-hidden bg-roblox-gray border-2 border-roblox-gold flex items-center justify-center shadow-lg">
+                        <!-- Carregado via JS -->
+                    </div>
+
+                    <p class="text-[10px] font-roblox text-roblox-gold tracking-widest uppercase pt-2">CONQUISTA EXTRA BLOX:</p>
+                    <h3 id="result-badge-title" class="font-roblox text-base text-white">Mestre Supremo 👑</h3>
+                    
+                    <div class="pt-1 text-3xl font-roblox text-roblox-blue" id="result-percentage">0%</div>
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-widest" id="result-score-text">0 DE 40 ACERTOS</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto">
+                    <div class="bg-emerald-950/40 border border-emerald-800 p-2.5 rounded-xl">
+                        <span class="block text-xl font-roblox text-roblox-green" id="result-correct-count">0</span>
+                        <span class="text-[9px] font-bold text-emerald-400 uppercase tracking-widest">Acertos</span>
+                    </div>
+                    <div class="bg-rose-950/40 border border-rose-800 p-2.5 rounded-xl">
+                        <span class="block text-xl font-roblox text-roblox-red" id="result-wrong-count">0</span>
+                        <span class="text-[9px] font-bold text-rose-400 uppercase tracking-widest">Erros</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3 max-w-sm mx-auto pt-2">
+                    <button onclick="shareResults()" class="w-full bg-roblox-green hover:bg-emerald-600 text-white font-roblox py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm tracking-wider">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> ENVIAR SCORE PARA OS PAIS
+                    </button>
+                    <button onclick="restartQuiz()" class="block mx-auto text-slate-500 hover:text-slate-400 font-bold text-xs uppercase tracking-widest pt-1">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reiniciar Servidor
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full max-w-3xl mx-auto px-4 pb-4 text-center text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+        Gamer Biology Quest - Base de Dados Pronta e Atualizada
+    </footer>
+
+    <script>
+        const questionsDatabase = [
+            {
+                id: 1,
+                passage: "Na experimentação, faz-se necessário trabalhar com dois tipos de grupo: experimental e controle. No experimental, são realizados procedimentos para analisar cada uma das hipóteses sugeridas, enquanto que o controle não passa por nenhum procedimento, servindo como comparação ao grupo que foi testado.",
+                question: "1. Um pesquisador deseja testar a eficácia de um novo fertilizante no crescimento de feijões. Ele separa 100 sementes em dois grupos de 50. O grupo A recebe água e o fertilizante, enquanto o grupo B recebe apenas água. Com base no texto e nas etapas do método científico, é correto afirmar que:",
+                options: {
+                    a: "O grupo A é o controle, pois recebe a intervenção testada.",
+                    b: "O grupo B é o experimental, pois reflete as condições naturais.",
+                    c: "O grupo B atua como controle, permitindo verificar se o fertilizante é o real responsável pelas alterações no crescimento.",
+                    d: "Ambos os grupos são experimentais, pois fazem parte da mesma pesquisa.",
+                    e: "O uso de um grupo controle é opcional e não altera a validade da conclusão científica."
+                },
+                answer: "c",
+                round: "Mundo 1: Método Científico",
+                explanation: "O grupo B serve como controle porque não sofreu a adição da variável teste (fertilizante), funcionando como base limpa de comparação."
+            },
+            {
+                id: 2,
+                passage: "O metabolismo (do grego metabole = mudança, transformação) refere-se ao conjunto de reações ou transformações químicas que ocorrem no interior das células, sejam elas procarióticas ou eucarióticas. É o metabolismo que garante as funções vitais dos seres vivos...",
+                question: "2. O metabolismo é uma característica inerente a todos os seres vivos e é comumente dividido em processos de síntese e processos de degradação. Com base no trecho transcrito e nos conhecimentos sobre o tema, assinale a alternativa que descreve corretamente um processo catabólico (degradação):",
+                options: {
+                    a: "A fotossíntese, em que há a síntese de glicose a partir de gás carbônico e água.",
+                    b: "A produção de proteínas a partir da união de vários aminoácidos.",
+                    c: "A respiração celular aeróbica, na qual a molécula complexa de glicose é convertida em dióxido de carbono e água, com liberação de energia.",
+                    d: "O armazenamento de energia celular na forma de glicogênio no fígado.",
+                    e: "A formação de novas células a partir da síntese de lipídios de membrana."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Catabolismo significa quebra/degradação com liberação de energia. A respiração celular destrói a molécula de glicose para gerar ATP."
+            },
+            {
+                id: 3,
+                passage: "Para Lamarck, as características adaptativas desenvolvidas pelas espécies de uma geração seriam transmitidas para as próximas gerações. As suas ideias englobam duas leis: a lei do uso e desuso de órgãos e a lei da herança das características adquiridas.",
+                question: "3. Historicamente, diversas teorias evolutivas buscaram explicar a diversidade da vida na Terra. Analisando as premissas descritas no texto, a lei do uso e desuso proposta por Jean-Baptiste de Lamarck defende que:",
+                options: {
+                    a: "Organismos mais aptos sobrevivem e geram mais descendentes, enquanto os menos aptos são eliminados pela seleção natural.",
+                    b: "O ambiente atua apenas selecionando características genéticas vantajosas pré-existentes na população.",
+                    c: "Mutações genéticas de caráter aleatório são a principal fonte de novas características anatômicas.",
+                    d: "Órgãos ou estruturas constantemente utilizados tendem a se desenvolver, enquanto aqueles pouco utilizados atrofiam ao longo da vida do indivíduo.",
+                    e: "As espécies são perfeitas e imutáveis, permanecening idênticas ao momento de sua criação."
+                },
+                answer: "d",
+                round: "Mundo 3: Evolução e Genética",
+                explanation: "A lei do uso e desuso afirma exatamente isso: o esforço desenvolve partes do corpo e a falta de uso as atrofia."
+            },
+            {
+                id: 4,
+                passage: "A coesão entre as moléculas de água ocorre graças às pontes de hidrogênio formadas entre o íon hidrogênio de uma molécula e o íon de oxigênio de outra molécula. Isso permite que as moléculas de água fiquem firmemente unidas. Em superfícies aquáticas, essa união gera uma tensão superficial, que é maior na água em comparação com outros líquidos.",
+                question: "4. A água possui propriedades físico-químicas ímpares que sustentam a vida no planeta. Certos insetos pequenos, por exemplo, conseguem pousar e \"caminhar\" sobre a superfície de lagos serenos sem afundar. De acordo com o trecho acima, a propriedade que explica diretamente esse fenômeno é a:",
+                options: {
+                    a: "Capacidade de a água atuar como solvente universal para substâncias hidrofóbicas.",
+                    b: "Alta polaridade das patas do inseto que gera repulsão em contato com o meio aquoso.",
+                    c: "Formação de uma \"película\" resistente na superfície devido à alta tensão superficial gerada pela coesão molecular.",
+                    d: "Redução brusca da densidade da água em contato com exoesqueletos de quitina.",
+                    e: "Ação da capilaridade que empurra as moléculas de água ativamente contra o corpo do animal."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "As pontes de hidrogênio geram uma forte união elástica na superfície, chamada de Tensão Superficial, criando uma película que sustenta o peso dos pequenos insetos."
+            },
+            {
+                id: 5,
+                passage: "O escorbuto é uma doença causada pela carência de vitamina C. O principal sinal é a presença de hemorragias pelo corpo e inflamação nas gengivas.",
+                question: "5. A vitamina C, também conhecida como ácido ascórbico, teve papel de destaque durante a época das Grandes Navegações, quando tripulantes frequentemente pereciam devido ao seu déficit. Com base no texto e nos conhecimentos gerais sobre vitaminas, a vitamina C é classificada como:",
+                options: {
+                    a: "Lipossolúvel, devendo ser estocada no fígado para a coagulação sanguínea.",
+                    b: "Hidrossolúvel, capaz de promover a formação do colágeno e amplamente encontrada em frutas cítricas.",
+                    c: "Lipossolúvel, responsável direta pela captação de energia luminosa e prevenção do raquitismo.",
+                    d: "Hidrossolúvel, obtida fundamentalmente pela exposição da pele aos raios ultravioletas.",
+                    e: "Lipossolúvel, que atua como coenzima exclusiva no sistema nervoso central para prevenir o beribéri."
+                },
+                answer: "b",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "A vitamina C é hidrossolúvel (dissolve-se em água), atua na manutenção estrutural do colágeno e está presente em laranjas, limões e frutas cítricas."
+            },
+            {
+                id: 6,
+                passage: "O glicogênio representa o polissacarídeo de reserva animal e dos fungos, sendo, em nosso corpo, armazenado no fígado e na musculatura esquelética.",
+                question: "6. O adequado funcionamento do organismo humano depende de um suprimento contínuo de energia. Considerando o trecho transcrito, quando o nível de glicose disponível no sangue diminui significativamente em uma situação de jejum prolongado, qual processo ocorre primariamente para contornar essa escassez orgânica?",
+                options: {
+                    a: "A rápida hidrólise do glicogênio estocado no fígado, liberando moléculas de glicose na corrente sanguínea.",
+                    b: "A quebra estrutural e massiva das reservas de celulose presentes no sistema digestório humano.",
+                    c: "A conversão do amido muscular em moléculas de quitina para manutenção do tônus.",
+                    d: "O aumento da absorção passiva de sacarose pelas vias respiratórias superiores.",
+                    e: "A oxidação direta de proteínas ósseas, transformando-as em ácidos graxos voláteis."
+                },
+                answer: "a",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Para combater a falta de açúcar no sangue, o corpo quebra o glicogênio guardado no fígado (hidrólise) e lança energia rápida na circulação."
+            },
+            {
+                id: 7,
+                passage: "O colesterol é transportado no sangue na forma de LDL. Ao chegar aos tecidos, o conjunto proteína-lipídio é introduzido e degradado pelas células. [...] Quando existe uma quantidade exagerada de colesterol no sangue, no entanto, o complexo LDL não consegue ser totalmente introduzido pelas células e acumula-se no sangue. O LDL se oxida e se deposita nas paredes dos vasos sanguíneos, causando a denominada aterosclerose...",
+                question: "7. A avaliação dos índices lipídicos no sangue é uma prática de saúde recomendada para prevenir patologias cardíacas. Com base na dinâmica descrita no texto, a principal razão pela qual o LDL tem a reputação clínica de ser o \"colesterol ruim\" é o fato de que:",
+                options: {
+                    a: "Ele atua removendo agressivamente o colesterol das membranas celulares estáveis, inutilizando os tecidos saudáveis.",
+                    b: "O LDL em excesso é incapaz de penetrar nas células, acumulando-se e se depositando nas artérias, favorecendo a obstrução cardiovascular.",
+                    c: "Trata-se de um carboidrato simples que eleva abruptamente a glicemia, induzindo picos insulínicos perigosos.",
+                    d: "Ele converte hormônios esteroides em gorduras saturadas diretamente dentro das hemácias.",
+                    e: "A sua presença bloqueia a ação impermeabilizante da cera nos canais auditivos e tecidos de revestimento."
+                },
+                answer: "b",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "O LDL acumula-se fora das células quando em excesso, oxidando-se e entupindo os vasos sanguíneos (aterosclerose)."
+            },
+            {
+                id: 8,
+                passage: "Alguns fatores, como temperatura e pH, podem modificar a estrutura espacial das proteínas, promovendo o desentolamento de suas moléculas e alterando a configuration espacial original. Esse fenômeno é denominado desnaturação e pode levar à morte.",
+                question: "8. A forma tridimensional de uma molécula proteica é fator determinante para que esta execute plenamente sua função biológica. Diante de um quadro clínico onde uma pessoa atinge febres muito altas e prolongadas (acima de 40 °C), o risco extremo relatado no texto se fundamenta primariamente na:",
+                options: {
+                    a: "Transformação das proteínas sanguíneas em polissacarídeos fibrosos insolúveis.",
+                    b: "Alteração da forma espacial das proteínas, inativando moléculas vitais, como as enzimas responsáveis pelo metabolismo.",
+                    c: "Quebra permanente e imediata de todas as ligações peptídicas do corpo, convertendo músculos em aminoácidos isolados.",
+                    d: "Adaptação térmica das proteínas estruturais que perdem sua função e se depositam unicamente no tecido adiposo.",
+                    e: "Modificação genética dos ácidos nucleicos que passam a rejeitar a síntese de proteínas estruturais defensivas."
+                },
+                answer: "b",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "O calor extremo quebra as interações que mantêm a forma tridimensional das proteínas (desnaturação), inutilizando enzimas e componentes vitais."
+            },
+            {
+                id: 9,
+                passage: "Na natureza, nada se perde, nada se cria, tudo se transforma.",
+                question: "9. A célebre frase atribuída ao químico Antoine Lavoisier, como consta no material, derivou de múltiplos e detalhados testes onde massas de compostos foram pesadas antes e depois das reações ocorridas em recipientes herméticos. Quando, dentro do método científico, formulações são extensamente testadas, comprovadas por diferentes cientistas e descrevem eventos consistentes da natureza, passam a receber o título de:",
+                options: {
+                    a: "Premissa empírica isolada.",
+                    b: "Hipótese provisória.",
+                    c: "Dúvida sistemática filosófica.",
+                    d: "Lei científica.",
+                    e: "Variável de intervenção."
+                },
+                answer: "d",
+                round: "Mundo 1: Método Científico",
+                explanation: "Fatos amplamente demonstrados e quantificados que descrevem um comportamento constante da natureza viram Leis Científicas."
+            },
+            {
+                id: 10,
+                passage: "Todos os seres vivos são formados por células, que são a unidade básica funcional dos organismos. [...] Elas podem ser classificadas como procarióticas, que são mais simples e não apresentam núcleo organizado nem organelas membranosas... ou como eucarióticas, que têm núcleo individualizado pela carioteca...",
+                question: "10. A organização celular é um critério de grande relevância na classificação dos reinos da natureza. Com base no trecho em análise, ao comparar morfologicamente as células que compõem uma bactéria típica com as de um protozoário, a principal distinção anatômica encontrada será que:",
+                options: {
+                    a: "Bactérias não possuem membrana plasmática envolvendo seus componentes, ao passo que protozoários sim.",
+                    b: "O material genético da bactéria está imerso e disperso no citoplasma (procariótica), enquanto o do protozoário é delimitado pela carioteca (eucariótica).",
+                    c: "Apenas a célula bacteriana contém organelas membranosas complexas voltadas à respiração celular.",
+                    d: "As células do protozoário são anucleadas logo após a sua maturação, assemelhando-se aos glóbulos vermelhos humanos.",
+                    e: "Ambos os grupos apresentam carioteca, divergindo apenas na ausência de ribossomos pelas bactérias."
+                },
+                answer: "b",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Bactérias são seres procariontes (DNA solto no citoplasma), enquanto protozoários são eucariontes (possuem núcleo protegido por carioteca)."
+            },
+            {
+                id: 11,
+                passage: "A seleção artificial é um processo realizado a fim de que sejam escolhidas espécies que apresentem as características mais desejáveis e, por meio da reprodução, produzam mais indivíduos com as mesmas características nas gerações futuras.",
+                question: "11. Charles Darwin debruçou-se sobre a prática de criadores de animais de sua época para refinar e embasar a ideia de seleção natural que fundamenta o darwinismo. A diferença crucial que opõe a seleção artificial, descrita acima, da seleção natural operante no meio ambiente, é que na seleção artificial:",
+                options: {
+                    a: "Ocorre o surgimento mais veloz de mutações genéticas adaptativas independentes da reprodução.",
+                    b: "As características não são transmitidas aos descendentes, encerrando-se na mesma geração.",
+                    c: "O ser humano atua como o agente direcionador e definidor das características vantajosas, papel que cabe às pressões ambientais na seleção natural.",
+                    d: "As alterações fenotípicas são regidas unicamente pela lei do uso e desuso de órgãos vitais.",
+                    e: "O ambiente estimula as espécies imutáveis a melhorarem sua constituição genética de forma passiva."
+                },
+                answer: "c",
+                round: "Mundo 3: Evolução e Genética",
+                explanation: "Na seleção artificial, é a escolha humana voluntária que comanda quais seres cruzam entre si, substituindo o papel de seleção seletiva da própria natureza."
+            },
+            {
+                id: 12,
+                passage: "A água tem a capacidade de dissolver sais, gases, açúcares, aminoácidos, proteínas e ácidos nucleicos. Das substâncias que se dissolvem em água são chamadas de hidrofílicas (do grego hydro = água; philos = amigo), pois, assim como a água, são polares.",
+                question: "12. Dev Due à sua constituição molecular, a água atua no organismo como um excelente e eficiente veículo de transporte. Em contraponto às moléculas que possuem afinidade com o meio aquoso mencionadas no texto, compostos como os lipídios corporais não se dissolvem no plasma sanguíneo porque são caracterizados como substâncias:",
+                options: {
+                    a: "Iônicas de alta reatividade.",
+                    b: "Altamente hidrofílicas, causando saturação imediata.",
+                    c: "Hidrofóbicas e apolares, logo não estabelecem interações elétricas viáveis com a água estrutural.",
+                    d: "Capazes de anular completamente a polaridade natural do oxigênio aquoso.",
+                    e: "Covalentes instáveis, que evaporam antes de interagir com o solvente orgânico."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Gorduras e óleos (lipídios) são substâncias apolares e hidrofóbicas, o que significa que repelirão quimicamente a aproximação das moléculas de água."
+            },
+            {
+                id: 13,
+                passage: "Vitamina A (axeroftol, ou retinol): previne resfriados e várias infecções. Necessária para o bom funcionamento de alguns órgãos, como os olhos. Encontrada em vegetais amarelos, na gema do ovo, na manteiga, no fígado etc. Sua deficiência pode causar xeroftalmia (ressecamento dos olhos), cegueira noturna e até cegueira total.",
+                question: "13. O conhecimento e a obtenção diversificada das vitaminas por meio de uma nutrição adequada são medidas elementares de saúde pública. De acordo com o texto, pacientes que mantêm uma dieta de restrição extrema a alimentos de origem animal e a vegetais amarelados arriscam manifestar carência de vitamina A, o que clinicamente se revela por meio de:",
+                options: {
+                    a: "Fraturas ósseas constantes devido à descalcificação acelerada.",
+                    b: "Sérios problemas visuais atrelados à deficiência na captação luminosa ocular, especialmente em ambientes escurecidos.",
+                    c: "Inflamações severas do trato gastrointestinal acompanhadas de sangramentos na mucosa da gengiva.",
+                    d: "Hemorragias cutâneas por falha terminal no mecanismo de coagulação das plaquetas.",
+                    e: "Envelhecimento precoce das células hepáticas ocasionado por desnutrição proteica primária."
+                },
+                answer: "b",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "Como aponta o material, a falta de vitamina A afeta diretamente os olhos, prejudicando a visão em baixa luminosidade (cegueira noturna)."
+            },
+            {
+                id: 14,
+                passage: "A celulose também é formada por milhares de moléculas de glicose e realiza função estrutural, fazendo parte da constituição da parede celular dos vegetais e das algas. No mundo animal, a celulose é importante, pois, ao ser digerida e absorvida pelos animais ruminantes, por exemplo, fornece glicose para produção de ATP. Os seres humanos são incapazes de digerir a celulose, uma vez que não produzem a enzima celulase...",
+                question: "14. A ingestão diária de fibras alimentares derivadas de folhas e grãos é defendida como hábito salutar por especialistas em dietética médica. Levando em conta que o ser humano não assimila energia oriunda da celulose conforme elucida o texto, esse consumo regular se justifica principalmente pois a celulose:",
+                options: {
+                    a: "Sublimar-se no estômago, garantindo a redução do volume de gorduras localizadas.",
+                    b: "Fornecer cadeias estruturais curtas que o tecido nervoso requer para transmitir impulsos.",
+                    c: "Auxiliar na adequada formação mecânica do bolo fecal, regulando e favorecendo os movimentos e o trânsito intestinal.",
+                    d: "Atuar como a principal reserva emergencial na formação das membranas plasmáticas das hemácias.",
+                    e: "Ser diretamente convertida em glicogênio na estrutura interna do fígado, driblando o bloco da celulase."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Como não conseguimos digerir a celulose, ela funciona como uma fibra estrutural que retém água, melhorando a movimentação e formação do bolo fecal."
+            },
+            {
+                id: 15,
+                passage: "Os glicerídeos são representados pelas gorduras e pelos óleos. As gorduras são sólidas à temperatura ambiente, enquanto os óleos são líquidos. As gorduras são, na sua maioria, de natureza animal, e os óleos, de origem vegetal.",
+                question: "15. A classificação química nutricional permite agrupar os lipídios baseando-se no seu estado físico a temperatura normal e na sua procedência orgânica mais provável. Analisando a distinção contida no texto pertinente aos glicerídeos, assinale a correlação verdadeira:",
+                options: {
+                    a: "A manteiga comercial caracteriza-se como gordura por sua consistência sólida e origem animal, enquanto o azeite é um óleo em virtude de seu aspecto líquido e origem vegetal.",
+                    b: "A cera de orelha atua como um óleo orgânico responsável pela proteção contra insetos invasores e variações térmicas.",
+                    c: "O óleo de oliva extravirgem adquire estado sólido nas glândulas da oliveira para promover proteção mecânica profunda do vegetal.",
+                    d: "Banha de porco e óleo de soja formam um grupamento lipídico de origem exclusivamente e unicamente vegetal e estrutura líquida.",
+                    e: "As gorduras hidrogenadas da margarina possuem natureza originalmente animal e, consequentemente, não são afetadas pela desnaturação calórica."
+                },
+                answer: "a",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "A alternativa 'a' reflete com precisão o parágrafo do texto: manteiga é gordura sólida animal e azeite/óleo de oliva é líquido vegetal."
+            },
+            {
+                id: 16,
+                passage: "Dois aminoácidos que se unem por ligações peptídicas recebem a denominação de dipeptídio, três aminoácidos que se unem por ligações peptídicas sequenciais recebem a denominação de tripeptídio, e assim por diante, até formar um polipeptídeo. As proteínas são polipeptídeos, pois são formadas por muitos aminoácidos.",
+                question: "16. O sistema digestório atua quebrando grandes moléculas nutritivas ingeridas nas refeições até convertê-las em compostos pequenos suficientes para adentrar as células pelas membranas mucosas. Considerando a estrutura formadora evidenciada no texto, a digestão enzimática profunda de um pedaço de carne rico em proteínas resultará obrigatoriamente na abundância de:",
+                options: {
+                    a: "Polissacarídeos de fácil assimilação energética.",
+                    b: "Cadeias longas de ácidos nucleicos estruturais.",
+                    c: "Ácidos graxos simples e moléculas de glicerol solúveis.",
+                    d: "Aminoácidos livres derivados da desconstrução minuciosa das ligações peptídicas.",
+                    e: "Vitaminas essenciais apolares resistentes à ação gástrica e pancreática."
+                },
+                answer: "d",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Se as proteínas são imensas sequências de aminoácidos grudados, sua quebra completa (digestão) libera os tijolos fundamentais isolados: aminoácidos."
+            },
+            {
+                id: 17,
+                passage: "Essas afirmações só poderão ser validadas ou refutadas com base em uma investigação. Pode ser, ainda, que nenhuma delas seja a resposta para o fenômeno observado. Em outras palavras, o objetivo das hipóteses é encontrar respostas ou evidências para questionamentos que foram elaborados pelo observador.",
+                question: "17. Ao notar que orquídeas expostas unicamente à luz artificial vermelha exibem hastes florais mais compridas, um agricultor argumenta preliminarmente que o comprimento da onda vermelha interfere na produção hormonal do vegetal. No contexto da biologia e do trecho acima sobre o método científico, a argumentação desse agricultor configura:",
+                options: {
+                    a: "Uma conclusão irrefutável a ser publicada diretamente em anais biológicos.",
+                    b: "Uma hipótese científica provisória que exige o desenvolvimento de testes e experimentação para ser validada ou rejeitada.",
+                    c: "Um resultado prático definitivo que comprova a superioridade inata da luz artificial sobre a radiação natural no cultivo.",
+                    d: "A configuração final de uma teoria evolutiva para a espécie analisada sob pressões luminosas artificiais prolongadas.",
+                    e: "O uso explícito de um grupo de controle isolado."
+                },
+                answer: "b",
+                round: "Mundo 1: Método Científico",
+                explanation: "Trata-se de uma tentativa de resposta provisória criada para explicar um fenômeno visualizado: uma hipótese."
+            },
+            {
+                id: 18,
+                passage: "A variabilidade é um mecanismo de defesa inerente às espécies biológicas, porém existem variabilidades mais adaptadas ao meio ambiente e variabilidades menos adaptadas ao meio ambiente. Os seres de uma espécie mais adaptados ao meio tendem a sobreviver and a deixar descendentes com essas adaptações.",
+                question: "18. Uma das propriedades definidoras dos seres vivos é a sua intrínseca capacidade de adaptação em resposta aos contínuos desafios dos ecossistemas. A mecânica descrita no texto, onde variantes populacionais mais equipadas ao sucesso ambiental perseveram através das gerações reprodutivas, é o fundamento da teoria evolutiva conhecida como:",
+                options: {
+                    a: "Organização multicelular dependente.",
+                    b: "Mutação pontual artificial.",
+                    c: "Seleção natural darwiniana.",
+                    d: "Fixismo biológico e criacionismo morfológico.",
+                    e: "Geração espontânea e progressiva de órgãos não utilizados."
+                },
+                answer: "c",
+                round: "Mundo 3: Evolução e Genética",
+                explanation: "Esse mecanismo de sobrevivência e reprodução preferencial dos mais adaptados ao seu contexto ecológico define o motor da Seleção Natural."
+            },
+            {
+                id: 19,
+                passage: "De modo geral, o evolucionismo defende que as modificações sofridas pelos seres vivos poderiam adaptá-los ao meio ambiente. Entre os autores das teorias que explicam a evolução das espécies, dois cientistas merecem destaque: o francês Jean-Baptiste de Lamarck (1744-1829) e o naturalista inglês Charles Robert Darwin (1809-1882).",
+                question: "19. A compreensão científica atual das linhagens biológicas resultou de um árduo afastamento de crenças enraizadas no passado. Em constante frontal com a noção evolucionista e transformista presente no texto, o pensamento histórico predominante que postulava que os animais atual foram feitos perfeitos no passado remoto e assim permaneceram sem alterações é denominado de:",
+                options: {
+                    a: "Fixismo.",
+                    b: "Seleção sexual comportamental.",
+                    c: "Mecanicismo evolutivo.",
+                    d: "Lei da Herança Adquirida.",
+                    e: "Síntese Evolutiva Moderna (Neodarwinismo)."
+                },
+                answer: "a",
+                round: "Mundo 3: Evolução e Genética",
+                explanation: "A corrente ideológica que pregava que os seres vivos nasceram imutáveis e fixos desde o início dos tempos chama-se Fixismo."
+            },
+            {
+                id: 20,
+                passage: "Os microelementos incluem o ferro, o boro, o manganês, o cobre e o zinco. [...] Ferro (Fe): fundamental na respiração celular e no metabolismo energético. Presente na molécula da hemoglobina, o ferro atua no transporte de oxigênio para as células do corpo...",
+                question: "20. Apesar de demandados em quantidades moderadas, os sais minerais atuam em frentes críticas do metabolismo. Como retratado no trecho acima, indivíduos acometidos por quadros de deficiência séria de ferro apresentarão debilidade e cansaço físico recorrente devido:",
+                options: {
+                    a: "Ao colapso na deposição inorgânica de cristais que mantêm os músculos fixados aos ossos.",
+                    b: "À redução na quantidade funcional de hemoglobina, que prejudica o transporte de oxigênio vital para a manutenção da energia (ATP) celular.",
+                    c: "À incapacidade das terminações nervosas na musculatura de transmitir o estímulo químico do cérebro pelo desbalanço iônico da bomba sódio-potássio.",
+                    d: "À ausência integral da enzima coagulante em ferimentos leves, acarretando perda crônica do tônus arterial capilar.",
+                    e: "Ao uso excessivo das ligações das proteínas colágenas na tentativa de substituir as células vermelhas por tecido estrutural resistente."
+                },
+                answer: "b",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "O ferro monta a hemoglobina. Sem ferro, falta oxigenação celular e o corpo perde sua capacidade de fabricar moléculas energéticas de ATP."
+            },
+            {
+                id: 21,
+                passage: "Vitamina D (calciferol, ou antirraquítica): importante no metabolismo do cálcio e do fósforo. Encontrada no fígado, na gema do ovo e no óleo de fígado de bacalhau. Sua deficiência pode causar o raquitismo, além de fraqueza nos dentes e nos ossos. É a única, entre as vitaminas, que é produzida pelo ser humano.",
+                question: "21. A síntese da forma ativa de determinadas vitaminas orgânicas pode exigir uma dinâmica entre o consumo dietético adequado e fatores ambientais singulares. Com base no material exposto e conhecimentos fisiológicos integrados, o desencadeamento da produção interna da vitamina ressaltada no texto ocorre através da interação entre compostos percursores no organismo e a:",
+                options: {
+                    a: "Completa restrição calórica nos meses de calor escaldante para otimização enzimática celular.",
+                    b: "Ingestão forçada e exclusiva de água salobra proveniente do cozimento demorado de hortaliças verdes.",
+                    c: "Degradação sistêmica dos estoques de glicogênio na membrana protetora e lubrificante do estômago vazio.",
+                    d: "Exposição direta das camadas dérmicas da pele humana aos raios ultravioletas emanados pelo Sol durante o dia.",
+                    e: "Absorção intensa de vitaminas hidrossolúveis como o complexo B no epitélio e mucosa ocular noturna."
+                },
+                answer: "d",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "A ativação estrutural da Vitamina D necessita indispensavelmente dos raios UV gerados pelo Sol entrando em contato com os lipídios precursores da nossa pele."
+            },
+            {
+                id: 22,
+                passage: "A quitina é um polissacarídeo rígido, impermeabilizante e resistente, que constitui o exoesqueleto dos artrópodes (insetos, aracnídeos, crustáceos, quilópodes e diplópodes), protegendo esses animais de choques mecânicos e desidratação. Esse polissacarídeo também compõe a parede celular dos fungos.",
+                question: "22. Ao encontrar a “casca” íntegra de uma cigarra presa à base de uma árvore após a ocorrência da muda de seu exoesqueleto, um botânico aproveita o material rígido descartado pelo inseto para ministrar uma aula prática. Esse professor apontará acertadamente que esse revestimento orgânico impermeabilizante é composto fundamentalmente por um polímero da classe orgânica do(a)s:",
+                options: {
+                    a: "Ácidos graxos poli-insaturados associados a esteroides estruturais animais.",
+                    b: "Proteínas fibrosas globulares modificadas com cristais de iodo puro.",
+                    c: "Polissacarídeos biológicos estruturais, figurando entre os carboidratos mais vitais fora das plantas.",
+                    d: "Vitaminas do complexo ativador ósseo acumuladas lentamente e depositadas no exterior por desidratação.",
+                    e: "Moléculas unificadas de DNA mensageiro convertidas em escudos protetores pelo desgaste e ação eólica frequente."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "A quitina é classificada quimicamente como um polissacarídeo (carboidrato de cadeia longa com função estrutural)."
+            },
+            {
+                id: 23,
+                passage: "Os cerídeos são lipídios muito importantes para plantas e animais, pois podem recobrir superfícies foliares, dificultando a perda de água em algumas plantas. Além disso, são os principais componentes na construção de colmeias pelas abelhas. Nos humanos, os condutos auditivos externos são preenchidos por cera...",
+                question: "23. A evolução de características anatômicas permitiu a ocupação de nichos ecológicos adversos. Analisando a utilidade biológica descrita na íntegra do texto, o mecanismo de proteção conferido pelos cerídeos dispostos sobre a lâmina e a epiderme das folhas de plantas terrestres funciona primordialmente porque eles:",
+                options: {
+                    a: "Promovem o aquecimento acelerado dos fluidos vegetais essenciais.",
+                    b: "Reagem prontamente com poluentes da atmosfera, neutralizando venenos ambientais.",
+                    c: "Garantem o espessamento elástico das paredes do xilema contra ventos extremamente fortes nas secas.",
+                    d: "Constituem-se como finas películas apolares que repelem a água, controlando drasticamente a taxa de transpiração indesejada no caule e folha.",
+                    e: "Ampliam a refração óptica atraindo fótons de energia vital diretamente à clorofila profunda."
+                },
+                answer: "d",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Ceras (cerídeos) são lipídios totalmente insolúveis em água. Nas folhas das plantas das regiões secas, barram a saída evaporativa excessiva de fluidos vitais."
+            },
+            {
+                id: 24,
+                passage: "A maioria das enzimas atua melhor em temperaturas que variam de 35 °C a 40 °C (temperatura ótima). Temperaturas muito superiores ou muito inferiores podem levar à desnaturação enzimática.",
+                question: "24. A eficiência de reações bioquímicas corporais varia sensivelmente conforme as condições termodinâmicas ambientais. Pelo conceito apresentado no trecho transcrito pertinente à faixa ótima de ação e estabilidade das proteínas catalisadoras, caso uma amostra tecidual contendo enzimas metabólicas seja resfriada intencionalmente próximo aos zero graus (0°C), a observação laboratorial acusará que as enzimas:",
+                options: {
+                    a: "Sofrerão mutação espontânea transformando seus sítios de ligação para substratos mais tolerantes à geada.",
+                    b: "Terão sua atividade consideravelmente amortecida ou temporariamente interrompida devido à queda na energia de movimento (cinética) natural.",
+                    c: "Manterão o ritmo de degradação química compensando e suprimindo o efeito das baixas temperaturas sobre os lipídios celulares associados.",
+                    d: "Irão desnaturar permanentemente a estrutura primária sem possibilidade biológica e química de reversão quando reaquecidas.",
+                    e: "Multiplicarão o calor interno liberando alta carga termogênica isolante, agindo no processo em velocidade máxima."
+                },
+                answer: "b",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Ao contrário do calor escaldante que deforma a proteína, o frio intenso apenas diminui drasticamente a energia cinética molecular, congelando e freando sua velocidade."
+            },
+            {
+                id: 25,
+                passage: "Nessa etapa [da experimentação], os experimentos e as pesquisas bibliográficas são realizados baseados nas hipóteses. O cientista desenvolve o experimento e as práticas de acordo com os conhecimentos científicos que tem e que são necessários para o esclarecimento de cada hipótese levantada.",
+                question: "25. Ao testar o uso de uma folha nativa para curar dores musculares em ratos de laboratório, uma farmacêutica anota metódica e cuidadosamente a quantidade ingerida, o intervalo entre as doses, e analisa amostras diárias de enzimas inflamatórias dos animais de ambos os grupos envolvidos. De acordo com a sistemática abordagem no texto, essa minuciosa atividade corresponde à execução da fase de:",
+                options: {
+                    a: "Experimentação (or teste da hipótese).",
+                    b: "Conclusão teórica peremptória.",
+                    c: "Divulgação em congressos gerais.",
+                    d: "Estabelecimento da lei farmacológica mundial.",
+                    e: "Exclusão total de grupo de controle avaliativo biológico."
+                },
+                answer: "a",
+                round: "Mundo 1: Método Científico",
+                explanation: "Análises laboratoriais práticas com catalogação e medições diretas de variáveis compõem a fase da Experimentação."
+            },
+            {
+                id: 26,
+                passage: "Os vírus são seres que medem entre 0,03 e 0,3 micrômetro e só podem ser visualizados na microscopia eletrônica. Além dos vírus, existem outros agentes, também microscópicos, que apresentam classificação controversa no que diz respeito à definição de seres vivos, como os príons, os viroides e os virusoides.",
+                question: "26. Os critérios determinantes do que define e encapsula a \"vida\" na academia biológica são alvos frequentes de amplo debate, assim como o citado no fragmento sobre as características singulares dos vírus. O consenso daqueles pesquisadores que repudiam alocar os vírus no hall dos seres viventes ancora-se na forte evidência de que tais agentes infecciosos:",
+                options: {
+                    a: "São unicamente compostos por organelas microscópicas de locomoção desprovidas de núcleo central para armazenar carga genética.",
+                    b: "Expressam sua virulência somente no vácuo onde não há barreiras com células especializadas.",
+                    c: "Configuram parasitas que não detêm e não sustentam aparato metabólico próprio autônomo, requisitando as estruturas de uma célula alvo para sua auto-multiplicação.",
+                    d: "Dependem intimamente do acúmulo de sais minerais complexos da crosta para realizar suas divisões celulares rudimentares de caráter embrionário primário.",
+                    e: "Produzem toxinas inorgânicas idênticas à seiva bruta elaborada pelas células vegetais fotossintetizantes ativas na fase aeróbia celular primária da raiz eucariótica complexa in vivo."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Os vírus são acelulares e não têm metabolismo próprio estruturado. Sem invadir uma célula e sequestrar suas organelas, eles permanecem inertes."
+            },
+            {
+                id: 27,
+                passage: "Isso quer dizer que, quando utilizados constantemente, os órgãos ou estruturas biológicas tenderiam a se desenvolver, enquanto aquelas estruturas que não fossem utilizadas atrofiariam. [...] Quanto à transmissão das características adquiridas, Lamarck defendia que as alterações sofridas ao longo da vida poderiam ser transmitidas aos descendentes.",
+                question: "27. Considere um tenista profissional que treine incansavelmente um de seus braços durante três décadas, resultando em visível e considerável diferença de desenvolvimento muscular em relação ao outro braço, pouco demandado. Na visão do lamarckismo detalhado no excerto, se este atleta concebesse um filho ao final de sua exaustiva carreira, a expectativa segundo a teoria seria a de que a criança:",
+                options: {
+                    a: "Nascesse perfeitamente idêntica fisicamente a uma criança de pai sedentário, refletindo estabilidade nas mutações genéticas das mitocôndrias.",
+                    b: "Hereditariamente manifestasse uma acentuada predisposição inata de exibir maior musculatura natural naquele exato membro intensamente requisitado e treinado pelo seu genitor em vida atlética prévia.",
+                    c: "Apresentasse atrofiamento agudo no braço exercitado e fortalecido do pai por fenômeno biológico estrito de rebote compensatório de origem hormonal e gênica letal cruzada primária severa total.",
+                    d: "Jamais pudesse reproduzir as aptidões esportivas devido ao desgaste contínuo e irreversível do DNA que orientou toda essa modificação forçada.",
+                    e: "Teria ambos os braços longos e flexíveis herdando vantagens obtidas pelo cruzamento intraespecífico contínuo gerido pela força do desuso e enfraquecimento orgânico e nutricional de minerais ósseos essenciais complexos e basais sistêmicos amplos."
+                },
+                answer: "b",
+                round: "Mundo 3: Evolução e Genética",
+                explanation: "Para Lamarck, qualquer musculatura ganha pelo uso intensivo seria passada de forma direta aos filhos na forma de herança adquirida."
+            },
+            {
+                id: 28,
+                passage: "O iodo é indispensável nas atividades metabólicas e presente nos hormônios da tireoide (T3 e T4). Sua deficiência está relacionada com o desenvolvimento do bócio, caracterizado pelo aumento da tireoide. Encontrada em frutos do mar, no sal de cozinha e em laticínios.",
+                question: "28. O enriquecimento alimentar imposto por governos visa conter distúrbios de saúde causados pela geografia e má-nutrição, a exemplo da obrigatoriedade do iodo no pacote de sal disponível na despensa do brasileiro. Segundo as diretrizes citadas no texto acerca de suas funções, o iodo adicionado previne eficazmente a proliferação de casos populacionais graves da anomalia do bócio, sendo estritamente essencial para:",
+                options: {
+                    a: "Facilitar o amolecimento enzimático na digestão extrema de gorduras saturadas animais difíceis processadas no pâncreas.",
+                    b: "Agilizar a síntese de proteínas musculares associadas aos tendões curtos formados pela ligação de lipídios nas mitocôndrias epiteliais esqueléticas das panturrilhas.",
+                    c: "Compor funcionalmente e possibilitar a eficiente fabricação contínua dos imprescindíveis hormônios secretados pela glândula da tireoide.",
+                    d: "Otimizar e reforçar inequivocamente as espessas camadas do esmalte dentário impedindo ataques ácidos de bactérias bucais invasoras produtoras de cáries fundas frequentes locais perigosas isoladas ali mesmo ali na cavidade bucal na raiz de todos os dentes humanos permanentes adultos saudáveis hígidos.",
+                    e: "Transportar pesadas cargas das moléculas de dióxido de carbono dissolvido nas veias arteriais para manter limpo o plasma nutritivo alcalino protetor celular aquoso das células vermelhas."
+                },
+                answer: "c",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "O mineral iodo compõe estruturalmente os hormônios metabólicos T3 e T4. Sem ele, a tireoide incha tentando compensar o déficit (bócio)."
+            },
+            {
+                id: 29,
+                passage: "As vitaminas são divididas em duas classes: as hidrossolúveis e as lipossolúveis. As vitaminas hidrossolúveis são polares – dissolvem-se na água. Uma característica importante dessas vitaminas é o fato de elas terem de ser ingeridas diariamente, pois são armazenadas em pequenas quantidades no organismo. [...] Já as vitaminas lipossolúveis são apolares...",
+                question: "29. A via de assimilação dita qual o destino dos compostos na rota metabólica dos animais. Baseando-se na polaridade evidenciada no texto fornecido das duas principais divisões vitamínicas, a ingestão volumosa por suplementação sem orientação eleva de maneira aguda e notória os riscos severos e perigosos de acúmulo indesejado tóxico das vitaminas:",
+                options: {
+                    a: "Hidrossolúveis, que se entranham fatalmente nos fluidos do cérebro.",
+                    b: "Do complexo B, as quais congestionam completamente o tecido linfático periférico e central desprovidos da regulação do pâncreas aquoso.",
+                    c: "Lipossolúveis em geral, haja vista o fato concreto de que as mesmas encontram enorme dificuldade na dissolução na urina baseada em água e tendem a repousar no fígado e estoques gordurosos da matriz estrutural adiposa humana.",
+                    d: "C puras, devido ao trânsito intestinal e digestão gástrica de seus nutrientes absorventes fundamentais contidos em todas as pesadas frutas coloridas polpudas cítricas densamente ácidas orgânicas de fácil aquisição nas praças.",
+                    e: "Apolares aquosas que rapidamente induzem diarreia fatal nos túbulos renais antes mesmo da absorção celular sistêmica acontecer."
+                },
+                answer: "c",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "Como as vitaminas lipossolúveis se dissolvem apenas em óleos/gorduras, o corpo não consegue eliminá-las facilmente pela urina aquosa, retendo-as perigosamente no tecido adiposo e fígado."
+            },
+            {
+                id: 30,
+                passage: "A lactose é formada por glicose e galactose. Encontrada no leite e em seus derivados, sendo produzida pelas glândulas mamárias das lactantes.",
+                question: "30. A intolerância a compostos alimentícios demanda atenção e cuidados redobrados. De acordo com as informações químicas que constam no texto transcrito, o principal fator que explica a obrigatoriedade da atuação de potentes enzimas orgânicas especializadas para conseguir absorver eficazmente a lactose nas vilosidades do intestino humano delgado decorre do fato incontestável desse composto ser um tipo de açúcar conhecido estritamente por ser um:",
+                options: {
+                    a: "Complexo monossacarídeo já pronto e reduzido energeticamente para ser aproveitado pelas células livres circulantes imediatas e pontuais musculares isoladas.",
+                    b: "Oligossacarídeo duplo (dissacarídeo específico) demandando de forma indispensável a separação de suas duas fatias moleculares fundamentais unidas ativamente para seu ingresso no sangue.",
+                    c: "Aglomerado de polissacarídeos inquebráveis e super resistentes da categoria dos amidos fibrosos estruturais complexos duros.",
+                    d: "Aminoácido lácteo simples formador da essência do código de DNA nuclear base formadora mitocondrial proteica da pele humana lisa natural.",
+                    e: "Triacilglicerol de alto peso estrutural e molecular isolante do sistema nervoso central medular inferior espinhal humano básico primário formador natural isolado."
+                },
+                answer: "b",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "A lactose é um dissacarídeo (união de dois monossacarídeos). Para cruzar a parede intestinal e ser usada, precisa da enzima lactase para quebrar esse elo químico."
+            },
+            {
+                id: 31,
+                passage: "Como o nome já denota, os fosfolipídios são lipídios formados por um glicerídeo e um grupo fosfato. A porção equivalente ao glicerídeo é formada por duas caudas apolares [...] A porção equivalente ao grupo fosfato é polar [...] Por conter uma porção hidrofílica (afinidade com a água) e outra hidrofóbica (afinidade com lipídios), os fosfolipídios são chamados de lipídios anfifílicos ou anfipáticos",
+                question: "31. O desenho e o comportamento químico peculiar das ligações moleculares afetam sensivelmente a montagem das mais cruciais estruturas dos organismos vivos modernos atuais. Como destacado no recorte lido a respeito das propriedades anfipáticas, o arranjo bifásico de polaridade dos fosfolipídios atesta que eles são componentes imperativos e elementares indispensáveis na constituição da:",
+                options: {
+                    a: "Produção das densas e pesadas fatias de colesterol fixo acumulado da barriga que guarda energia bruta pesada não vital e perigosa para circulação arterial humana limpa sistêmica orgânica natural contínua interna e basal periférica geral sistêmica celular unificada base estrutural livre fluída orgânica simples.",
+                    b: "Cera orgânica espessa que blinda com imensa rigidez e dureza as grandes colmeias aéreas habitadas das atarefadas abelhas obreiras campeiras que polinizam o bosque florido nas belas e quentes manhãs primaveris sem nuvens brancas ralas esparsas amenas calmas pacíficas serenas tranquilas no campo longo e florido bonito da fazenda amarela distante grande espaçosa e limpa arborizada cheia de árvores bonitas e verdes de copas e folhagens imensas densas volumosas bonitas demais da conta redondas grandes amplas de frutos doces e coloridos docinhos tenros macios.",
+                    c: "Arquitetura primordial da bicamada fina celular semipermeável chamada de membrana plasmática presente no formato das células vitais.",
+                    d: "Trama fibrosa sólida e extremamente calcificada do miocárdio cardíaco resistente rígido.",
+                    e: "Seiva rica em cálcio, amido e cloro produzida em plantas e animais marinhos superiores na fase escura inorgânica complexa."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Por serem anfipáticos (polar e apolar juntos), os fosfolipídios se organizam em uma fantástica bicamada que monta a membrana plasmática das células."
+            },
+            {
+                id: 32,
+                passage: "Como cada enzima é específica para cada substrato, o modelo de encaixe é chamado de chave-fechadura, uma alusão ao fato de que cada chave se encaixa em uma fechadura específica.",
+                question: "32. O aproveitamento dos componentes nutricionais durante o delicado e preciso balé da digestão exige a ação impecável de agentes químicos que agilizam reações contínuas sem se esgotarem no processo celular orgânico metabólico in vitro ou in vivo corpóreo vital. Tomando por fundamento ilustrativo do texto as metáforas relativas aos substratos ideais enzimáticos pontuais e sua natureza catalítica de encaixe absoluto e preciso real, constata-se a clara manifestação funcional fisiológica relativa à:",
+                options: {
+                    a: "Propriedade termorreguladora sistêmica que equaliza a circulação periférica aquecendo os capilares longos espessos.",
+                    b: "Indução aleatória e permissiva na ligação com qualquer molécula rica do bolo alimentar triturado.",
+                    c: "Condição rigorosa de alta e imbatível especificidade existente e mantida unicamente entre o sítio ativo da enzima correta e seu exato substrato químico alvo correspondente no meio reacional orgânico úmido contínuo e orgânico ativo químico interno natural fisiológico sistêmico metabólico corporal aquoso isolado.",
+                    d: "Adaptabilidade irreversível que a proteína assume com o contato de sucos gástricos perigosos na transição pilórica superior esofágica interna média do trato fundo baixo esquerdo basal abdominal pélvico anterior frouxo.",
+                    e: "Mutação estrutural do pH que facilita o corte da molécula no núcleo e no hialoplasma complexo isolado base e forma ampla."
+                },
+                answer: "c",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "O encaixe de chave-fechadura denota especificidade estrita: uma enzima só catalisa e interage com seu substrato perfeito correspondente."
+            },
+            {
+                id: 33,
+                passage: "Na conclusão, o pesquisador verifica se os resultados alcançados com base nos experimentos respondem aos questionamentos levantados, permitindo que ele faça afirmações ou negações acerca dos fenômenos ou fatos observados.",
+                question: "33. Ao finalizar a contagem minuciosa de leveduras fúngicas multiplicadas nas placas contendo substratos com diferentes densidades e proporções calculadas com rigor de compostos adoçantes, o responsável pela iniciativa assenta todos esses números em variados complexos mas compreensíveis gráficos visuais para apreciação dos colegas presentes em reunião ordinária da semana científica anual. Alinhando tal ação ao exposto no fragmento da etapa final investigativa, essa atitude crítica, cuidadosa e intelectual revela que a atitude primordial para fechar este ciclo compreende:",
+                options: {
+                    a: "O rechaço sumário das leituras experimentais para favorecer as especulações não testadas mais atrativas ou impactantes do ponto de vista do mercado atual de patentes privadas mundiais secretas fechadas monopolistas obscuras e elitistas bilionárias distantes intocáveis corporativas amplas longínquas fechadas exclusivas isoladas obscuras perigosas sombrias frias densas impenetráveis e ocultas.",
+                    b: "A reestruturação unicamente retórica e artística das afirmações sem preocupação com os testes práticos já ultrapassados e caros do longo extenuante difícil laboratório e simulações com supercomputadores artificiais complexos isolados e raros velozes quânticos espaciais e virtuais modernos caros e raros gigantescos robóticos e complexos.",
+                    c: "A constatação racional detalhada na qual se avalia sem viés se o pacote consolidado dos dados finais valida plenamente e suporta confiantemente, ou descarta enfaticamente, a suposição teórica originária e fundamental testada abertamente e cientificamente ali na bancada real material palpável séria e ética e científica metódica natural estruturada pragmática observável material real concreta isolada avaliável mensurável limpa segura controlada empírica controlável objetiva analítica séria neutra reprodutível fria calculada isolada testável refutável rigorosa sistemática verificável e metódica lógica formal.",
+                    d: "A modificação ilegal e antiética dos dados discrepantes com as premissas até que apontem a mesma e favorável e fácil conclusão aceita no senso popular e comum rotineiro diário cotidiano simplório banal folclórico folgazão relaxado acomodado flexível falho fácil preguiçoso fraco viciado falho falso e incorreto ilógico absurdo raso vão leviano ingênuo tolo e fantasioso irracional leviano irreal raso fútil e absurdo tosco superficial amador falho leviano e errado fraco insensato bizarro ilógico bobo superficial.",
+                    e: "O abandono irresponsável do método científico."
+                },
+                answer: "c",
+                round: "Mundo 1: Método Científico",
+                explanation: "Na etapa conclusiva, o cientista junta os relatórios e os dados coletados na bancada para constatar se a sua hipótese inicial é aceita ou rejeitada."
+            },
+            {
+                id: 34,
+                passage: "Somente as bactérias, as cianobactérias e as arqueas apresentam células procarióticas. Os protozoários, algas, fungos, vegetais e animais são formados por células eucarióticas. No entanto, vale lembrar que algumas células maduras (adultas) podem ser anucleadas, ou seja, podem não apresentar material nuclear, como ocorre com as hemácias.",
+                question: "34. Ao analisar microscópica e bioquimicamente uma amostra desconhecida que continha tecidos purificados repletos das famosas abundantes e essenciais para a locomoção de gases redondas células sanguíneas carreadoras de oxigênio vital retiradas de um saudável mamífero humano dador jovem adulto em idade produtiva ativo, um leigo na matéria biológica equivocadamente classificou tais componentes orgânicos vivos isolados estudados e visíveis na lâmina de quartzo puríssima fria como formas procarióticas rudimentares antigas simples. Utilizando as diretrizes conceituais exatas contidas no excerto retirado do material estudado, o perito corrigiu afirmando que:",
+                options: {
+                    a: "Esse observador estava inquestionavelmente certo já que essas mesmas células circulam e são de fato bactérias protetoras em perfeita união íntima e harmônica com nossos fluidos e veias arteriais elásticas calibrosas e fortes grossas essenciais centrais distais.",
+                    b: "Tratam-se, em verdade irrefutável fisiológica e morfológica biológica evolutiva inata celular, de autênticas estruturas eucarióticas corporais animais nativas funcionais que na sua plenitude descartam seus núcleos para maximizar e otimizar a sua missão biológica transportadora exata especializada funcional de rotina gasosa fluída vital e rápida leve ágil eficiente útil e pura de gases essenciais aos tecidos carentes.",
+                    c: "São células de plantas marinhas invasoras na corrente circulatória humana em processo perigoso mutagênico parasítico isolado mortal invasivo crônico alérgico fulminante extremo terminal trágico infeliz pernicioso destrutivo patogênico isolado alienígena agudo terrível silencioso doloroso incurável invasor cruel estranho perigoso agressivo grave e danoso mortal crônico fatal dolorido triste forte incontrolável sistêmico raro generalizado perverso e tóxico sistêmico nocivo cruel grave letal terrível fulminante letal extremo isolado e incontrolável agressivo e impiedoso nocivo.",
+                    d: "O material contido ali não provém e nem pertence a domínios biológicos e caracteriza perfeitamente cristalizações plásticas sintéticas de íons puros livres descolados formados nos pulmões limpos secos e arejados distantes amplos fundos extensos e vitais complexos macios esponjosos nobres úmidos rosa e saudáveis órgãos torácicos centrais superiores internos resguardados protegidos por costelas curvas rijas firmes e brancas finas longas duras ossudas ósseas minerais cálcicas calcificadas e estruturadas por sais minerais.",
+                    e: "Não podem ser classificadas ou comparadas devido a não existirem organelas ou componentes ali para tal."
+                },
+                answer: "b",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "As hemácias humanas são células animais (logo, originárias de linhagens eucarióticas). Elas perdem o núcleo na maturação para liberar espaço interno para o transporte de gases."
+            },
+            {
+                id: 35,
+                passage: "As diferenças nos bicos das aves, adaptadas a diferentes fontes de alimento, ilustram como as espécies evoluem ao longo do tempo para se adaptarem ao ambiente, sobrevivendo e se reproduzindo de forma mais eficaz [...] Na seleção natural, as espécies mais adaptadas ao meio conseguem sobreviver e gerar seus descendentes.",
+                question: "35. Os arquipélagos, com seus inumeráveis recortes ecossistêmicos isolados, constituíram um laboratório vivo fundamental e imenso de observação atenta para naturalistas meticulosos. Ao conectar a diversificada morfologia relatada a respeito da robusta ou pontiaguda forma orgânica óssea e mineral dos tentilhões na transcrição do material selecionado em foco, percebe-se que a sobrevivência ampliada de indivíduos específicos e portadores de atributos singulares ocorre fundamental e primordialmente por causa da:",
+                options: {
+                    a: "Identidade genética clone imutável impenetrável sólida homogênea universal imposta no sistema insular global natural.",
+                    b: "Força criadora mágica impessoal etérea celestial mística metafísica isolada divina.",
+                    c: "Ação conjunta onde variações prévias disponíveis fornecem vantagens ou não na competição imposta pelos rigores e particularidades das barreiras restrições naturais limites barreiras condições e suprimentos de subsistência presentes unicamente naquele ambiente natural e agreste selecionador local testador frio duro selvagem ecológico.",
+                    d: "Vontade consciente íntima firme moral interior psíquica voluntária individual focada intencional racional profunda determinada pensada proposital forte e clara volitiva ativa intensa constante psicológica intencional das avezinhas em moldarem sua cabeça perfeitamente aerodinâmica para estocar sementes duras grossas ricas energéticas calóricas nobres em seus crânios leves finos finos pequenos frágeis esferoidais porosos ocos e plumosos leves flexíveis ósseos finos minúsculos redondos lisos firmes orgânicos.",
+                    e: "Estagnação e interrupção integral absoluta universal da competição populacional interespecífica diária contínua e perene constante ampla frequente regular habitual agressiva feroz disputada acirrada constante ininterrupta."
+                },
+                answer: "c",
+                round: "Mundo 3: Evolução e Genética",
+                explanation: "A seleção natural opera filtrando as características pré-existentes na população: aves com bicos mais compatíveis com as sementes locais se alimentam melhor, prosperam e procriam."
+            },
+            {
+                id: 36,
+                passage: "Cálcio (Ca): fundamental na contração muscular, na transmissão dos impulsos nervosos e na coagulação do sangue. Presente nos ossos e nos dentes. O cálcio é encontrado em vegetais, no leite e nos laticínios.",
+                question: "36. Crianças nas fases vertiginosas de rápido e acentuado espichamento físico e gestantes requerem aportes consideráveis e seguros e regulares frequentes maciços contínuos de micronutrientes orgânicos ou inorgânicos. Conforme destrinchado cuidadosamente e listado no fragmento mineral, caso uma mulher grávida sofra sistematicamente carências graves crônicas profundas na ingestão dos macro-minerais e trace-elementos ali focados e abordados, além do evidente risco clássico estrutural conhecido ósseo perigoso associado notório de fraturas pélvicas por osteopenia aguda materna, há o terrível aumento das chances sombrias do surgimento de complicações vitais sistêmicas funcionais orgânicas imediatas urgentes fatais durante o trabalho de parto difíceis e cruéis dolorosos relativos intrinsecamente fisiologicamente organicamente estritamente primariamente e unicamente associados ao processo perigoso sério grave incontrolável e profuso desordenado crônico orgânico de sangramento sem limite associado primariamente diretamente à ineficiência drástica abrupta e fatal da:",
+                options: {
+                    a: "Termorregulação superficial e epidérmica cutânea fina basal capilar sebácea sensível táctil periférica porosa.",
+                    b: "Digestão e quebra hidrolítica enzimática amilásica complexa difícil ácida pepsínica dura gástrica ácida estomacal.",
+                    c: "Transpiração excessiva odorífera contínua por suor líquido salgado denso forte concentrado apócrino sebáceo aquoso tóxico farto e intenso volumoso constante ininterrupto aquoso denso salino fluído copioso forte concentrado mineral.",
+                    d: "Visão fotorreceptora nervosa noturna e adaptação pupilar contrátil muscular da delicada mácula escura funda e íris fina colorida pigmentada e lente ocular brilhante úmida convexa e transparente aquosa protetora orgânica anterior fotossensível vítrea retina profunda central óptica fina sensível cristalina e hialina aquosa.",
+                    e: "Coagulação natural do fluxo sanguíneo nas veias varicosas úlceras cortes abertos machucaduras profundas e feridas maternas do aparelho canal urogenital reprodutivo baixo devido à escassez orgânica funcional enzimática e bioquímica ativa plaquetária fibrínica direta química vital iônica essencial do mineral citado na passagem do compêndio abordado estudado listado lido e dissecado no manual da escola."
+                },
+                answer: "e",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "O cálcio atua ativamente na cascata química de coagulação. Sua falta extrema gera deficiência no estanque de hemorragias em vasos abertos."
+            },
+            {
+                id: 37,
+                passage: "Vitamina K (filoquinona): atua na coagulação do sangue. Encontrada em vegetais verdes, tomate e castanha. Sua deficiência pode causar hemorragias.",
+                question: "37. Um procedimento laboratorial frequente e mandatório na análise hematológica busca medir o \"Tempo de Protrombina\" para averiguar quão rápido e bem o sangue em uma proveta consegue estancar e coagular formando rede fibrosa protetora de um micro-trauma na pele macia frágil fina elástica de um paciente ansioso. Tendo o conhecimento referencial ancorado no recorte biológico acima lido extraído contido presente na página dos estudos discentes, qual recomendação dietética de nutrição prévia assertiva correta válida e protetiva pode blindar resguardar proteger um paciente com índices insuficientes deste teste frente a uma futura cirurgia agendada com incisões em tecidos densos espessos ricos úmidos fundos perigosos cheios de artérias e capilares finos calibrosos grossos longos e frágeis pulsantes quentes irrigados vivos oxigenados e vermelhos?",
+                options: {
+                    a: "Refeições repletas inteiramente massivamente abundantes gigantes e diárias rotineiras baseadas tão somente estritamente de peixe cru branco transparente fibroso liso limpo fresco marinho magro frio mole pequeno cartilaginoso.",
+                    b: "Maior atenção à ingestão regular generosa rotineira frequente forte baseada prioritariamente rica colorida farta verdejante colorida rica fresca limpa salutar natural e crua de folhas e saladas vegetais escuras densas amargas verdes cheias com castanhas macias duras secas nutritivas calóricas marrons densas para garantir e fornecer amplo denso robusto seguro e ideal estoque hepático adequado profilático e preventivo contínuo do nutriente pró-coagulante mencionado na fonte estudada.",
+                    c: "Abstinência e evitação completa absoluta restrita integral e absoluta sumária focada e restritiva extrema de qualquer folha orgânica verde ou vegetal folhoso fresco vivo fresco e recém-colhido maduro para anular o veneno botânico contido nelas naturais ricas orgânicas terrestres lenhosas doces verdes maduras frescas silvestres aquáticas úmidas e vivas do pomar.",
+                    d: "Supressão por hidrólise ácida da medula óssea.",
+                    e: "Transplante imediato agressivo agudo invasivo e cirúrgico mecânico artificial de órgãos acessórios reprodutores."
+                },
+                answer: "b",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "Como a Vitamina K previne hemorragias auxiliando na coagulação sanguínea, consumir vegetais folhosos verdes e castanhas repõe esse estoque."
+            },
+            {
+                id: 38,
+                passage: "Os glicídios produzidos na fotossíntese armazenam boa parte da energia utilizada na sua produção na forma de energia potencial química. A vida no planeta Terra depende dessa produção, que, de maneira simplificada, pode ser representada pela equação a seguir: Dióxido de carbono (CO2) + Água (H2O) + Luz solar -> Glicose (C6H12O6) + Oxigênio (O2)",
+                question: "38. A incrível conversão alquímica operada pelos cloroplastos no interior dos tecidos foliares das flores e mares impulsiona de modo esmagador gigantesco quase todo o trabalho biológico planetário universal global interconectado e frágil biodiverso ecológico amplo interdependente. Com a análise reflexiva da equação termodinâmica química balanceada exposta visualmente acima disposta ilustrada e descrita, deduz-se corretamente fundamentado validado comprovado e seguro pela bioquímica moderna orgânica que o objetivo metabólico central vital orgânico desse processo engenhoso milenar inato orgânico celular natural vegetal primitivo é de fato sintetizar construir fabricar o precioso valioso monossacarídeo essencial simples puro básico orgânico estável calórico nobre rico conhecido bioquimicamente amplamente classificado estudado chamado catalogado no universo como:",
+                options: {
+                    a: "Ácido nucleico denso purínico desoxirribonucleico isolado longo em fita dupla cromossômica mestre complexa mestre matriz original codificante.",
+                    b: "Glicose pura simples vital e rica na forma química e física de estocável e portátil energia.",
+                    c: "Lipídio hidrófobo estrutural amarelado fosfolipídico macio céreo grosso restaurado denso.",
+                    d: "Fibra rígida fibrosa resistente inquebrável linear e morta esquelética amarela quitinosa rica forte celular impermeável marrom vegetal oca sólida da parede espessa escura externa vegetal morta resistente sólida fibrosa lenhosa bruta rígida firme forte rija celulósica parda lenhosa espessa seca.",
+                    e: "Metal nobre férrico oxidado condutor inorgânico magnético magnético terrestre metálico denso opaco terroso vulcânico inorgânico."
+                },
+                answer: "b",
+                round: "Mundo 2: Bioquímica Celular",
+                explanation: "Conforme ilustrado na equação do texto, a junção de CO2 e H2O acionada por luz monta o açúcar essencial estável: a Glicose (C6H12O6)."
+            },
+            {
+                id: 39,
+                passage: "Os carotenoides são lipídios, embora sejam mais conhecidos como pigmentos de cor vermelha, amarela ou laranja, presentes nas células das plantas e das algas. Alguns carotenoides são importantes para a fotossíntese. [...] A cenoura, por exemplo, tem caroteno (carotenoide de cor laranja) na composição, e esse pigmento é precursor da vitamina A em nosso organismo...",
+                question: "39. Cores vibrantes quentes chamativas alaranjadas e radiantes presentes nos mercados feiras e nas hortas coloridas fruteiras indicam frequentemente a rica valiosa generosa e desejável agradável importante e saudável farta e nobre presença escondida disfarçada associada e contida nessas polpas macias ricas maduras adocicadas ou frescas de uma fundamental importante crucial vital molécula orgânica amarela laranja ou avermelhada classificada ali no excerto orgânico focado destacado extraído no topo superior. Essa molécula tem altíssima relevância comprovada fisiológica clínica para nosso metabolismo humano ocular noturno sensível periférico maculoso retiniano protetor pois atua intimamente bioquimicamente fisiologicamente unicamente como formadora precursora geradora do nutriente essencial vitamínico responsável pela:",
+                options: {
+                    a: "Coagulação estomacal de lipídios vegetais polares fibrosos doces de difícil digestão gástrica hepática dupla de raízes exóticas cruas frescas grossas duras doces suculentas.",
+                    b: "Quebra das defesas renais imunes protetoras de fluidos salinos de animais de grande porte com baixa resistência imunológica central e nervosa muscular e articular.",
+                    c: "Inibição química enzimática tóxica venenosa severa da respiração de peixes de águas muito gélidas de fundos marinhos frios isolados calmos.",
+                    d: "Evitação clínica de distúrbios severos e crônicos graves oftalmológicos clássicos como é exatamente notório no conhecido doloroso cegante incapacitante mal chamado cegueira noturna grave e crônica.",
+                    e: "Produção exclusiva de calciferóis insolúveis ósseos."
+                },
+                answer: "d",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "O caroteno (laranja) é o precursor natural da Vitamina A no corpo humano, atuando ativamente contra a cegueira noturna e males oculares."
+            },
+            {
+                id: 40,
+                passage: "As proteínas desempenham diversas funções essenciais no nosso organismo. [...] Realizam a função estrutural, participando da produção de tecidos e da arquitetura celular, além de conferir suporte e resistência, como no caso do colágeno presente nas camadas da pele.",
+                question: "40. Não raramente o fascínio do humano e da sociedade pela prolongada estética manutenção jovem esguia lisa da face corpo pele leva à imensa comercialização venda procura e manipulação aplicação de formulações milagrosas tópicas complexas ricas repletas químicas cosméticas caríssimas artificiais para a epiderme seca flácida manchada idosa. A base real científica apontada citada exemplificada ali no texto para que a pele tenha real coesão firmeza elasticidade vigor resistência tração suporte contínuo mecânico firme se dá em grande expressiva notável maioritária considerável marcante maciça maciça expressiva fundamental forte essencial parte e dependência natural celular da presença interna nativa formadora orgânica basal subcutânea e dérmica firme profunda e protetora rica das cadeias e estruturas da específica proteica molecular biológica fibrilar classificada listada destacada no final do parágrafo lido como:",
+                options: {
+                    a: "Quitina de resistência flexível espessa articular rígida dos joelhos.",
+                    b: "Amido estrutural gelatinoso fibroso e grosso macio denso foliar branco insolúvel polimerizado cristalino espesso puro.",
+                    c: "Glicogênio dérmico estocado em escamas escuras ásperas oleosas flexíveis impermeáveis finas porosas macias flexíveis aquáticas secas lisas protetoras.",
+                    d: "Ribonucleotídeo mensageiro circulante linfático vascular do endotélio liso e fino do estômago ácido espesso muscular forte de cães adultos grandes e robustos peludos e ferozes sadios nutridos magros.",
+                    e: "Colágeno polipeptídico da pele."
+                },
+                answer: "e",
+                round: "Mundo 4: Fisiologia e Saúde",
+                explanation: "O colágeno é a proteína estrutural que forma as redes de tração e sustentação elástica profunda da derme cutânea."
+            }
+        ];
+
+        let playerName = "";
+        let playerAvatarImg = "download-_2_.png";
+        let avatarName = "Steve (Minecraft)";
+        let fallbackEmoji = "🧑‍🚀";
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answersLog = [];
+
+        function selectAvatar(imgSrc, name, emoji) {
+            playerAvatarImg = imgSrc;
+            avatarName = name;
+            fallbackEmoji = emoji;
+            document.querySelectorAll('.avatar-btn').forEach(btn => {
+                btn.classList.remove('border-roblox-blue', 'bg-roblox-lightGray/80');
+                if(btn.querySelector('img').getAttribute('src') === imgSrc) {
+                    btn.classList.add('border-roblox-blue', 'bg-roblox-lightGray/80');
+                }
+            });
+        }
+
+        function startQuiz() {
+            const inputName = document.getElementById('player-name').value.trim();
+            if(!inputName) {
+                alert("Insira seu Nickname para entrar no servidor! 🎮");
+                return;
+            }
+            playerName = inputName;
+            
+            // Configurar ícone do avatar no header
+            const headerAvatarWrapper = document.getElementById('player-avatar-wrapper');
+            headerAvatarWrapper.innerHTML = `
+                <img src="${playerAvatarImg}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="hidden text-base">${fallbackEmoji}</span>
+            `;
+            document.getElementById('player-name-display').innerText = playerName;
+            document.getElementById('header-badge').classList.remove('hidden');
+
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            currentQuestionIndex = 0;
+            score = 0;
+            answersLog = [];
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQuestion = questionsDatabase[currentQuestionIndex];
+            
+            document.getElementById('quiz-progress-text').innerText = `QUESTÃO ${currentQuestionIndex + 1} DE ${questionsDatabase.length}`;
+            const progressPercentage = ((currentQuestionIndex + 1) / questionsDatabase.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercentage}%`;
+
+            const roundTag = document.getElementById('quiz-round-tag');
+            roundTag.innerText = currentQuestion.round;
+
+            const passageContainer = document.getElementById('passage-container');
+            if(currentQuestion.passage) {
+                document.getElementById('passage-text').innerText = currentQuestion.passage;
+                passageContainer.classList.remove('hidden');
+            } else {
+                passageContainer.classList.add('hidden');
+            }
+
+            document.getElementById('question-text').innerText = currentQuestion.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = "";
+            document.getElementById('explanation-container').classList.add('hidden');
+
+            Object.keys(currentQuestion.options).forEach(key => {
+                const optText = currentQuestion.options[key];
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "option-btn w-full text-left px-4 py-3 bg-roblox-lightGray hover:bg-slate-700/80 border border-slate-600 rounded-xl transition-all flex items-start gap-3 focus:outline-none";
+                btn.onclick = () => selectOption(key);
+                btn.innerHTML = `
+                    <span class="option-badge flex-shrink-0 w-6 h-6 bg-roblox-dark rounded-md flex items-center justify-center font-roblox text-xs text-slate-400 uppercase">${key}</span>
+                    <span class="text-xs md:text-sm font-semibold text-slate-200 leading-snug pt-[3px]">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedKey) {
+            const currentQuestion = questionsDatabase[currentQuestionIndex];
+            const isCorrect = (selectedKey === currentQuestion.answer.replace("Alternativa ", ""));
+
+            answersLog.push({
+                questionNum: currentQuestionIndex + 1,
+                correct: isCorrect
+            });
+
+            if (isCorrect) score++;
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.onclick = null;
+                btn.classList.remove('hover:bg-slate-700/80');
+            });
+
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach(btn => {
+                const key = btn.querySelector('.option-badge').innerText.toLowerCase();
+                if(key === currentQuestion.answer.replace("Alternativa ", "")) {
+                    btn.className = "option-btn w-full text-left px-4 py-3 bg-emerald-950/60 border border-roblox-green rounded-xl flex items-start gap-3 focus:outline-none";
+                    btn.querySelector('.option-badge').className = "option-badge flex-shrink-0 w-6 h-6 bg-roblox-green text-white rounded-md flex items-center justify-center font-roblox text-xs uppercase";
+                    btn.querySelector('.option-badge').innerHTML = '<i class="fa-solid fa-check text-[10px]"></i>';
+                } else if(key === selectedKey && !isCorrect) {
+                    btn.className = "option-btn w-full text-left px-4 py-3 bg-rose-950/60 border border-roblox-red rounded-xl flex items-start gap-3 focus:outline-none";
+                    btn.querySelector('.option-badge').className = "option-badge flex-shrink-0 w-6 h-6 bg-roblox-red text-white rounded-md flex items-center justify-center font-roblox text-xs uppercase";
+                    btn.querySelector('.option-badge').innerHTML = '<i class="fa-solid fa-xmark text-[10px]"></i>';
+                }
+            });
+
+            const expContainer = document.getElementById('explanation-container');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const expText = document.getElementById('explanation-text');
+
+            if(isCorrect) {
+                feedbackIcon.className = "w-7 h-7 rounded-lg flex items-center justify-center text-white bg-roblox-green";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-trophy text-xs"></i>';
+                feedbackTitle.innerText = "+100 SCORE POINTS!";
+                feedbackTitle.className = "font-roblox text-xs tracking-wider text-roblox-green";
+            } else {
+                feedbackIcon.className = "w-7 h-7 rounded-lg flex items-center justify-center text-white bg-roblox-red";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-heart-crack text-xs"></i>';
+                feedbackTitle.innerText = `RESPOSTA: LETRA ${currentQuestion.answer.replace("Alternativa ", "").toUpperCase()}`;
+                feedbackTitle.className = "font-roblox text-xs tracking-wider text-roblox-red";
+            }
+
+            expText.innerText = currentQuestion.explanation;
+            expContainer.classList.remove('hidden');
+            expContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if(currentQuestionIndex < questionsDatabase.length) {
+                loadQuestion();
+            } else {
+                showResultsScreen();
+            }
+        }
+
+        function showResultsScreen() {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            const totalQuestions = questionsDatabase.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+
+            // Adicionar imagem ou fallback do vencedor
+            const winnerAvatarContainer = document.getElementById('winner-avatar-container');
+            winnerAvatarContainer.innerHTML = `
+                <img src="${playerAvatarImg}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="hidden text-4xl">${fallbackEmoji}</span>
+            `;
+
+            document.getElementById('result-percentage').innerText = `${percentage}% DE ACERTOS`;
+            document.getElementById('result-score-text').innerText = `${score} DE ${totalQuestions} BADGES CONQUISTADOS`;
+            document.getElementById('result-correct-count').innerText = score;
+            document.getElementById('result-wrong-count').innerText = totalQuestions - score;
+
+            const badgeTitle = document.getElementById('result-badge-title');
+
+            if(percentage >= 90) {
+                badgeTitle.innerText = "👑 ADMIN DO SERVIDOR (Mestre Supremo)";
+            } else if(percentage >= 70) {
+                badgeTitle.innerText = "⚔️ PRO PLAYER DE BIOLOGIA";
+            } else if(percentage >= 50) {
+                badgeTitle.innerText = "🎒 EXPLORADOR EXPERIENTE";
+            } else {
+                badgeTitle.innerText = "🛡️ RECRUTA INICIANTE";
+            }
+        }
+
+        function shareResults() {
+            const totalQ = questionsDatabase.length;
+            const percentage = Math.round((score / totalQ) * 100);
+
+            const wrongList = answersLog
+                .filter(item => !item.correct)
+                .map(item => `Q${item.questionNum}`)
+                .join(', ');
+
+            let msg = `*Placar Gamer - Biology Quest* 🎮\n\n`;
+            msg += `Terminei o mapa de Biologia no celular! Olha o meu relatório:\n\n`;
+            msg += `👤 *Player:* ${playerName}\n`;
+            msg += `👾 *Skin do Jogo:* ${avatarName}\n`;
+            msg += `🎯 *Pontuação:* ${score} de ${totalQ} acertos\n`;
+            msg += `📈 *Aproveitamento:* ${percentage}%\n\n`;
+            
+            if((totalQ - score) > 0) {
+                msg += `⚠️ *Questões que errei e estudei a dica:* ${wrongList}\n`;
+            } else {
+                msg += `💎 *PERFEITO!* Zerei o jogo sem perder nenhuma vida!`;
+            }
+
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function restartQuiz() {
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('header-badge').classList.add('hidden');
+            document.getElementById('player-name').value = "";
+        }
+    </script>
+</body>
+</html>
